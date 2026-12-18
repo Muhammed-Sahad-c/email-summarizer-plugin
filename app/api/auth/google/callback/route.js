@@ -8,17 +8,14 @@ export async function GET(request) {
   const params = new URL(request.url).searchParams;
   const cookieStore = await cookies();
   const savedState = cookieStore.get("plugin_oauth_state")?.value;
-  const pluginFlow = Boolean(savedState);
-  if (pluginFlow) {
     cookieStore.set("plugin_oauth_state", "", { path: "/api/auth/google", maxAge: 0 });
-    if (params.get("state") !== savedState || params.has("error")) {
+    if (!savedState || params.get("state") !== savedState || params.has("error")) {
       return Response.redirect(new URL("/plugins?error=connection_failed", request.url), 303);
     }
-  }
   const code = params.get("code");
 
   if (!code) {
-    return Response.json({ error: "Missing code parameter" }, { status: 400 });
+    return Response.redirect(new URL("/plugins?error=connection_failed", request.url), 303);
   }
 
   const oauth2Client = createOAuth2Client();
@@ -36,10 +33,7 @@ export async function GET(request) {
     const { data: profile } = await oauth2.userinfo.get();
 
     if (!profile.email) {
-      return Response.json(
-        { error: "Google account email is unavailable" },
-        { status: 502 },
-      );
+      return Response.redirect(new URL("/plugins?error=connection_failed", request.url), 303);
     }
 
     const userProfile = {
@@ -57,24 +51,11 @@ export async function GET(request) {
       { upsert: true, runValidators: true },
     );
 
-    if (pluginFlow) {
       const destination = new URL("/plugins", request.url);
       destination.searchParams.set("connected", userProfile.email);
       return Response.redirect(destination, 303);
-    }
-
-    return Response.json({
-      message: "Google authentication successful",
-      user: userProfile,
-    });
   } catch (error) {
     console.error("Google authentication failed:", error.message);
-    if (pluginFlow) {
       return Response.redirect(new URL("/plugins?error=connection_failed", request.url), 303);
-    }
-    return Response.json(
-      { error: "Google authentication failed" },
-      { status: 500 },
-    );
   }
 }

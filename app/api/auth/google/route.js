@@ -3,19 +3,16 @@ import { connectDB } from "@/lib/db";
 import { cookies } from "next/headers";
 import { randomUUID } from "node:crypto";
 
-export async function GET(request) {
+export async function GET() {
   await connectDB();
 
   const oauth2Client = createOAuth2Client();
-  const pluginFlow = new URL(request.url).searchParams.get("returnTo") === "plugins";
-  const state = pluginFlow ? randomUUID() : undefined;
-  if (pluginFlow) {
+  const state = randomUUID();
     const cookieStore = await cookies();
     cookieStore.set("plugin_oauth_state", state, {
       httpOnly: true, secure: process.env.NODE_ENV === "production",
       sameSite: "lax", path: "/api/auth/google", maxAge: 600,
     });
-  }
 
   const url = oauth2Client.generateAuthUrl({
     state,

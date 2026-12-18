@@ -1,0 +1,61 @@
+.page { min-height: 100dvh; background: #000; color: #fff; padding: 28px 44px; font-family: Arial, Helvetica, sans-serif; color-scheme: dark; }
+.plugin { max-width: 1040px; margin: 0 auto; }
+.header { display: flex; align-items: center; gap: 16px; }
+.icon { width: 74px; height: 74px; flex-shrink: 0; border-radius: 21px; background: linear-gradient(150deg, #04baff, #0074ff); display: grid; place-items: center; }
+.icon svg { width: 64px; height: 64px; }
+.identity { min-width: 0; }
+.identity h1 { margin: 0 0 8px; font-size: 26px; font-weight: 600; line-height: 1.15; }
+.identity p { margin: 0; font-size: 18px; line-height: 1.4; color: #c8c8c8; display: inline; }
+.actions { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+.connect { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 19px; border-radius: 99px; white-space: nowrap; font-size: 18px; line-height: 1.4; border: 0; cursor: pointer; font-family: inherit; }
+.connect { background: #fff; color: #111; text-decoration: none; transition: background 150ms ease; }
+.connect:hover { background: #dedede; }
+.connect[aria-disabled="true"] { opacity: .7; cursor: wait; }
+.connected { color: #60df91; display: inline-flex; align-items: center; gap: 4px; margin-left: 12px; font-size: 14px; white-space: nowrap; vertical-align: middle; }
+.connect:disabled { opacity: .7; cursor: wait; }
+.description { margin: 32px 0 0; font-size: 18px; line-height: 1.6; max-width: 85ch; }
+.account { color: #aaa; font-size: 14px; margin-top: 16px; overflow-wrap: anywhere; }
+.error { color: #ffb4ab; margin-top: 18px; font-size: 16px; }
+.results { padding-top: 8px; }
+.userIntro { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.avatar, .avatarFallback { width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0; object-fit: cover; }
+.avatarFallback { display: grid; place-items: center; background: #173b2a; color: #92edb4; font-size: 28px; }
+.userIntro h2 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+.introLabel { color: #ccc; font-size: 13px; margin: 5px 0 0; }
+.userEmail { color: #aaa; font-size: 12px; margin: 4px 0 0; overflow-wrap: anywhere; }
+.digest { max-width: 75ch; font-size: 14px; line-height: 1.65; margin: 18px 0 0; white-space: pre-line; }
+.emailList { list-style: none; margin: 24px 0 0; padding: 0; }
+.gmailLink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; flex-shrink: 0; white-space: nowrap; color: #91c7ff; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.gmailLink:hover { color: #c5e2ff; }
+.emailItem { border-top: 1px solid #292929; padding: 16px 0; }
+.emailItem:first-child { border-top: 0; padding-top: 0; }
+.emailMeta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 11px; }
+.sender { color: #aaa; overflow-wrap: anywhere; }
+.priority { border-radius: 6px; padding: 3px 7px; text-transform: capitalize; }
+.high { color: #ffb4ab; background: #352020; }
+.normal { color: #b5d8ff; background: #192b40; }
+.low { color: #c7c7c7; background: #252525; }
+.actionNeeded { color: #f2cc7b; }
+.emailItem h3 { font-size: 14px; line-height: 1.5; margin: 8px 0 4px; font-weight: 600; overflow-wrap: anywhere; }
+.emailItem p { color: #ccc; margin: 0; font-size: 13px; line-height: 1.6; max-width: 75ch; overflow-wrap: anywhere; }
+.menu { position: relative; }
+.menu summary { width: 32px; min-height: 44px; display: grid; place-items: center; cursor: pointer; list-style: none; border-radius: 8px; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary:hover { background: #222; }
+.menuContent { position: absolute; right: 0; top: 50px; width: 240px; padding: 16px; border: 1px solid #333; border-radius: 12px; background: #171717; font-size: 14px; line-height: 1.5; z-index: 1; }
+.page :focus-visible { outline: 2px solid #74c7ff; outline-offset: 5px; }
+.page ::selection { background: #194d77; color: white; }
+@media (max-width: 640px) {
+  .page { padding: 24px 20px; }
+  .header { gap: 12px; flex-wrap: wrap; }
+  .icon { width: 60px; height: 60px; border-radius: 17px; }
+  .icon svg { width: 52px; height: 52px; }
+  .identity { flex: 1; }
+  .identity h1 { font-size: 23px; }
+  .identity p { font-size: 14px; }
+  .actions { margin: 8px 0 0 72px; flex-direction: row-reverse; gap: 16px; }
+  .connect { font-size: 16px; }
+  .description { margin-top: 24px; font-size: 16px; }
+  .menuContent { right: auto; left: -160px; }
+}
+@media (prefers-reduced-motion: reduce) { .connect { transition: none; } }

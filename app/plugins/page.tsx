@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Image from "next/image";
 import styles from "./plugins.module.css";
 
 type SummaryResult = {
@@ -50,13 +51,10 @@ function Plugin() {
   return (
     <main className={styles.page}>
       <article className={styles.plugin} aria-label="Gmail plugin">
-        {!started && <>
+        {!started && <div className={styles.connectionCard}>
         <div className={styles.header}>
           <div className={styles.icon} aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none">
-              <rect x="5" y="10" width="38" height="28" rx="5" fill="white" />
-              <path d="m7 14 17 13 17-13" stroke="#168af3" strokeWidth="3" strokeLinejoin="round" />
-            </svg>
+            <Image src="/gmail-logo.png" alt="" width={56} height={56} />
           </div>
           <div className={styles.identity}>
             <h1 id="plugin-name">Gmail</h1>
@@ -92,7 +90,7 @@ function Plugin() {
         </div>
         <p className={styles.description}>Connect your Gmail to read emails and get a summary of your recent messages, with priorities and actions that need your attention.</p>
         {email && <p className={styles.account}>Connected as {email}</p>}
-        </>}
+        </div>}
         {usingPlugin && <p className={styles.account} role="status">Reading your emails and preparing your digest…</p>}
         {summary && (
           <section className={styles.results} aria-label="Your email digest">
